@@ -1,0 +1,10 @@
+{
+  "_instrucciones": "El Índice CAC no tiene API pública. Actualizá estos valores una vez por mes (la Cámara Argentina de la Construcción lo publica a principios de cada mes). periodo = mes del índice (AAAA-MM). mensual e interanual = variación en %. Dejá null lo que no tengas.",
+  "indice_cac": {
+    "valor": null,
+    "mensual": null,
+    "interanual": null,
+    "periodo": null,
+    "fuente": "Cámara Argentina de la Construcción"
+  }
+}

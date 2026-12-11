@@ -1,0 +1,46 @@
+{
+  "generado": "2026-12-11T00:49:57.559Z",
+  "indicadores": {
+    "dolar_oficial": {
+      "compra": 1605,
+      "venta": 1655,
+      "fecha": "2026-12-10T18:05:00.000Z",
+      "actualizado": "2026-12-11T00:49:57.542Z"
+    },
+    "dolar_mep": {
+      "compra": 1649.7,
+      "venta": 1659.1,
+      "fecha": "2026-12-10T21:02:00.000Z",
+      "actualizado": "2026-12-11T00:49:57.543Z"
+    },
+    "uva": {
+      "valor": 2237.4,
+      "fecha": "2026-12-10",
+      "fuente": "BCRA",
+      "actualizado": "2026-12-11T00:49:57.557Z"
+    },
+    "inflacion": {
+      "mensual": 2.2,
+      "interanual": 33.1,
+      "periodo": "2026-10",
+      "periodo_interanual": "2026-10",
+      "actualizado": "2026-12-11T00:49:57.557Z"
+    },
+    "icc": {
+      "valor": 1817.65610998977,
+      "base": "Ene 2022 = 100",
+      "periodo": "2026-10",
+      "mensual": 1.699034411650202,
+      "interanual": 31.918526128815316,
+      "actualizado": "2026-12-11T00:49:57.558Z"
+    },
+    "indice_cac": {
+      "valor": null,
+      "mensual": null,
+      "interanual": null,
+      "periodo": null,
+      "fuente": "Cámara Argentina de la Construcción",
+      "carga_manual": true
+    }
+  }
+}
