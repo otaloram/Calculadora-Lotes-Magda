@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1A5276">
+<title>Calculadora de crédito hipotecario UVA | La Magdalena</title>
+<meta name="description" content="Simulá tu crédito hipotecario UVA: cuota mensual en pesos, cuánto te prestan según tu sueldo e ingreso mínimo requerido. Con el valor de la UVA y del dólar actualizados.">
+<meta property="og:title" content="Calculadora de crédito hipotecario UVA">
+<meta property="og:description" content="Cuota mensual, cuánto te prestan según tu sueldo e ingreso mínimo. UVA y dólar actualizados.">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#F0F2F5;min-height:100vh;padding-bottom:2rem;color:#1A1A1A}
+.header{background:#1A5276;padding:18px 16px 16px;position:sticky;top:0;z-index:10}
+.header-inner{max-width:480px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:18px;font-weight:600;color:#fff}
+.header-sub{font-size:12px;color:#A9CCE3;margin-top:2px}
+.header a{color:#fff;font-size:13px;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:6px 10px;border-radius:8px;white-space:nowrap}
+.app{padding:12px;max-width:480px;margin:0 auto}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.label{font-size:13px;color:#666;margin-bottom:7px;font-weight:500;display:flex;justify-content:space-between;align-items:baseline}
+.label small{font-weight:400;color:#999;font-size:11px}
+.campo{margin-bottom:14px}.campo:last-child{margin-bottom:0}
+input[type=text]{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid #E0E0E0;border-radius:10px;background:#fff;color:#1A1A1A;outline:none;font-variant-numeric:tabular-nums}
+input[type=text]:focus{border-color:#1A5276}
+.pref{position:relative}.pref span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#999;font-size:15px;pointer-events:none}
+.pref input{padding-left:52px}
+.toggle-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.toggle-btn,.chip{padding:11px 6px;font-size:14px;font-weight:500;border-radius:10px;border:1.5px solid #E0E0E0;background:#fff;color:#666;cursor:pointer;text-align:center;transition:all .15s}
+.toggle-btn.active,.chip.active{background:#1A5276;color:#fff;border-color:#1A5276}
+.result-card{background:#1A5276;border-radius:14px;padding:20px 16px;margin-bottom:12px}
+.result-label{font-size:11px;color:#A9CCE3;margin-bottom:4px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.result-main{font-size:34px;font-weight:700;color:#fff;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.result-cond{font-size:13px;color:#A9CCE3;margin-top:6px;line-height:1.5}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.detail-card{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.detail-card.full{grid-column:1/-1}
+.detail-label{font-size:11px;color:#999;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.detail-val{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.detail-val small{font-size:12px;color:#999;font-weight:400}
+.aviso{background:#FEF5E7;color:#7E5109;font-size:13px;line-height:1.5;padding:12px 14px;border-radius:12px;margin-bottom:12px}
+.aviso.ok{background:#EAF3DE;color:#27500A}
+.ref{display:flex;justify-content:space-between;font-size:12px;color:#888;padding:2px 2px 10px}
+.ref b{color:#1A1A1A;font-weight:600}
+.cta{display:block;text-align:center;background:#25D366;color:#fff;font-weight:600;font-size:15px;padding:14px;border-radius:12px;text-decoration:none;margin-bottom:12px}
+h2{font-size:15px;font-weight:600;margin-bottom:10px;color:#1A5276}
+details{border-top:1px solid #F0F0F0;padding:12px 0}
+details:first-of-type{border-top:none;padding-top:0}
+summary{font-size:14px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px}
+summary::after{content:'+';color:#999;font-weight:400}
+details[open] summary::after{content:'−'}
+details p{font-size:13px;color:#555;line-height:1.6;margin-top:8px}
+.footer{text-align:center;font-size:11px;color:#999;margin-top:1rem;padding:0 16px;line-height:1.6}
+.footer a{color:#1A5276}
+.oculto{display:none}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <h1>Crédito hipotecario UVA</h1>
+      <div class="header-sub">Simulador de cuota y monto</div>
+    </div>
+    <a href="indicadores.html">Indicadores</a>
+  </div>
+</div>
+
+<main class="app">
+  <div class="ref" id="ref">Cargando UVA y dólar…</div>
+
+  <div class="toggle-row">
+    <button class="toggle-btn active" id="m-cuota" onclick="setModo('cuota')">¿Cuánto pago<br>por mes?</button>
+    <button class="toggle-btn" id="m-monto" onclick="setModo('monto')">¿Cuánto me<br>prestan?</button>
+  </div>
+
+  <div class="card">
+    <div id="campos-cuota">
+      <div class="campo">
+        <div class="label">Valor de la propiedad <small>en dólares</small></div>
+        <div class="pref"><span>USD</span><input type="text" id="valor" inputmode="numeric" value="120.000"></div>
+      </div>
+      <div class="campo">
+        <div class="label">Ahorros que ponés <small id="pct-ahorro"></small></div>
+        <div class="pref"><span>USD</span><input type="text" id="ahorro" inputmode="numeric" value="30.000"></div>
+      </div>
+    </div>
+    <div id="campos-monto" class="oculto">
+      <div class="campo">
+        <div class="label">Ingreso mensual neto del hogar <small>sumando titulares</small></div>
+        <div class="pref"><span>$</span><input type="text" id="ingreso" inputmode="numeric" value="3.000.000"></div>
+      </div>
+      <div class="campo">
+        <div class="label">Ahorros disponibles <small>opcional</small></div>
+        <div class="pref"><span>USD</span><input type="text" id="ahorro2" inputmode="numeric" value="30.000"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="campo">
+      <div class="label">Plazo</div>
+      <div class="chips" id="plazos">
+        <button class="chip" data-v="10">10 años</button>
+        <button class="chip" data-v="15">15 años</button>
+        <button class="chip active" data-v="20">20 años</button>
+        <button class="chip" data-v="30">30 años</button>
+      </div>
+    </div>
+    <div class="campo">
+      <div class="label">Tasa anual (TNA) + UVA <small>la informa cada banco</small></div>
+      <div class="chips" id="tasas" style="margin-bottom:8px">
+        <button class="chip" data-v="4,5">4,5%</button>
+        <button class="chip active" data-v="6">6%</button>
+        <button class="chip" data-v="8">8%</button>
+        <button class="chip" data-v="10">10%</button>
+      </div>
+      <div class="pref"><span>%</span><input type="text" id="tasa" inputmode="decimal" value="6"></div>
+    </div>
+    <div class="campo">
+      <div class="label">La cuota puede ser hasta <small>del ingreso (lo fija el banco)</small></div>
+      <div class="chips" id="rci" style="grid-template-columns:repeat(3,1fr)">
+        <button class="chip active" data-v="25">25%</button>
+        <button class="chip" data-v="30">30%</button>
+        <button class="chip" data-v="35">35%</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultado"></div>
+
+  <a class="cta oculto" id="cta" target="_blank" rel="noopener">Consultá por lotes en La Magdalena</a>
+
+  <section class="card">
+    <h2>Preguntas frecuentes</h2>
+    <details>
+      <summary>¿Cómo funciona un crédito hipotecario UVA?</summary>
+      <p>El préstamo se toma en pesos pero la deuda queda expresada en UVAs (Unidades de Valor Adquisitivo), que se ajustan todos los días por inflación. Pagás una cantidad fija de UVAs por mes con el sistema francés: la cuota en UVAs no cambia, pero su valor en pesos sube junto con la inflación.</p>
+    </details>
+    <details>
+      <summary>¿Cuánto me prestan según mi sueldo?</summary>
+      <p>Los bancos suelen pedir que la cuota no supere entre el 25% y el 35% de los ingresos netos del hogar, y financian hasta el 75%–80% del valor de la propiedad. Con la opción "¿Cuánto me prestan?" podés estimar el monto máximo según tu ingreso.</p>
+    </details>
+    <details>
+      <summary>¿Qué ingreso necesito para sacar un crédito hipotecario?</summary>
+      <p>Depende del monto, la tasa y el plazo. La calculadora muestra el ingreso mínimo: la cuota inicial dividida por el porcentaje de ingreso que acepta el banco.</p>
+    </details>
+    <details>
+      <summary>¿Qué pasa con la cuota si sube la inflación?</summary>
+      <p>La cuota en pesos sube al mismo ritmo que la UVA, o sea, con la inflación. Si los salarios suben menos que la inflación, la cuota pesa más en el ingreso. Algunos bancos permiten extender el plazo cuando la cuota supera cierto porcentaje del salario.</p>
+    </details>
+    <details>
+      <summary>¿Puedo usar un crédito hipotecario para construir en un lote?</summary>
+      <p>Sí. Muchos bancos tienen líneas para construcción de vivienda sobre un lote propio, con desembolsos por etapas según el avance de obra. Las condiciones (tasa, plazo y porcentaje financiado) varían según el banco.</p>
+    </details>
+  </section>
+
+  <div class="footer">
+    Simulación orientativa: no es una oferta de crédito. La tasa, el plazo, el porcentaje financiado
+    y la relación cuota-ingreso los define cada banco; no incluye seguros, comisiones ni gastos (CFT).<br>
+    UVA: BCRA · Dólar oficial: BNA · <a href="index.html">Calculadora de lotes</a>
+  </div>
+</main>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Cómo funciona un crédito hipotecario UVA?","acceptedAnswer":{"@type":"Answer","text":"El préstamo se toma en pesos pero la deuda queda expresada en UVAs, que se ajustan todos los días por inflación. Pagás una cantidad fija de UVAs por mes con el sistema francés: la cuota en UVAs no cambia, pero su valor en pesos sube junto con la inflación."}},
+{"@type":"Question","name":"¿Cuánto me prestan según mi sueldo?","acceptedAnswer":{"@type":"Answer","text":"Los bancos suelen pedir que la cuota no supere entre el 25% y el 35% de los ingresos netos del hogar, y financian hasta el 75%–80% del valor de la propiedad."}},
+{"@type":"Question","name":"¿Qué ingreso necesito para sacar un crédito hipotecario?","acceptedAnswer":{"@type":"Answer","text":"Depende del monto, la tasa y el plazo. El ingreso mínimo es la cuota inicial dividida por el porcentaje de ingreso que acepta el banco."}},
+{"@type":"Question","name":"¿Qué pasa con la cuota si sube la inflación?","acceptedAnswer":{"@type":"Answer","text":"La cuota en pesos sube al mismo ritmo que la UVA, o sea, con la inflación."}},
+{"@type":"Question","name":"¿Puedo usar un crédito hipotecario para construir en un lote?","acceptedAnswer":{"@type":"Answer","text":"Sí. Muchos bancos tienen líneas para construcción de vivienda sobre un lote propio, con desembolsos por etapas según el avance de obra."}}
+]}
+</script>
+
+<script>
+// Número de WhatsApp del equipo comercial con código de país, sin + ni espacios (ej: 5491112345678).
+// Si queda vacío, no se muestra el botón.
+const WHATSAPP = '';
+const FINANCIACION_MAX = 0.75; // % del valor que suelen financiar los bancos
+
+let modo = 'cuota', plazo = 20, rci = 25;
+let UVA = null, DOLAR = null, INFL_IA = null;
+
+const $ = (id) => document.getElementById(id);
+const parse = (s) => Number(String(s).replace(/\./g, '').replace(',', '.')) || 0;
+const fmt = (v, d = 0) => v.toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const ars = (v) => '$ ' + fmt(Math.round(v));
+const usd = (v) => 'USD ' + fmt(Math.round(v));
+
+// Cuota del sistema francés y su inversa
+const cuotaFrances = (P, i, n) => i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));
+const montoFrances = (C, i, n) => i === 0 ? C * n : C * (1 - Math.pow(1 + i, -n)) / i;
+
+function setModo(m) {
+  modo = m;
+  $('m-cuota').classList.toggle('active', m === 'cuota');
+  $('m-monto').classList.toggle('active', m === 'monto');
+  $('campos-cuota').classList.toggle('oculto', m !== 'cuota');
+  $('campos-monto').classList.toggle('oculto', m !== 'monto');
+  calcular();
+}
+
+function chips(id, cb) {
+  $(id).addEventListener('click', (e) => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    [...$(id).children].forEach((c) => c.classList.toggle('active', c === b));
+    cb(b.dataset.v);
+    calcular();
+  });
+}
+chips('plazos', (v) => (plazo = +v));
+chips('rci', (v) => (rci = +v));
+chips('tasas', (v) => ($('tasa').value = v));
+
+// Formato de miles mientras se escribe
+['valor', 'ahorro', 'ingreso', 'ahorro2'].forEach((id) => {
+  $(id).addEventListener('input', (e) => {
+    const n = parse(e.target.value);
+    e.target.value = n ? fmt(n) : '';
+    calcular();
+  });
+});
+$('tasa').addEventListener('input', () => {
+  [...$('tasas').children].forEach((c) => c.classList.toggle('active', parse(c.dataset.v) === parse($('tasa').value)));
+  calcular();
+});
+
+function detalle(label, val, full) {
+  return `<div class="detail-card${full ? ' full' : ''}"><div class="detail-label">${label}</div><div class="detail-val">${val}</div></div>`;
+}
+
+function proyeccion(cuotaPesos) {
+  if (!INFL_IA) return '';
+  return detalle(`Cuota en 12 meses <small>si la inflación sigue en ${fmt(INFL_IA, 1)}% anual</small>`,
+    `${ars(cuotaPesos * (1 + INFL_IA / 100))} <small>aprox.</small>`, true);
+}
+
+function calcular() {
+  const out = $('resultado');
+  if (!UVA || !DOLAR) { out.innerHTML = ''; return; }
+  const tna = parse($('tasa').value);
+  const i = tna / 100 / 12, n = plazo * 12;
+
+  if (modo === 'cuota') {
+    const valor = parse($('valor').value), ahorro = parse($('ahorro').value);
+    $('pct-ahorro').textContent = valor ? `${fmt(ahorro / valor * 100)}% del valor` : '';
+    const prestamoUSD = Math.max(valor - ahorro, 0);
+    if (!prestamoUSD) { out.innerHTML = '<div class="aviso">Ingresá el valor de la propiedad y tus ahorros.</div>'; return; }
+    const pesos = prestamoUSD * DOLAR, uvas = pesos / UVA;
+    const cuotaUVA = cuotaFrances(uvas, i, n), cuota = cuotaUVA * UVA;
+    const ingresoMin = cuota / (rci / 100);
+    const pctFin = prestamoUSD / valor;
+    const totalUVA = cuotaUVA * n;
+
+    out.innerHTML = `
+      <div class="result-card">
+        <div class="result-label">Primera cuota</div>
+        <div class="result-main">${ars(cuota)}</div>
+        <div class="result-cond">${fmt(cuotaUVA, 2)} UVAs por mes · ${plazo} años · ${fmt(tna, 1)}% + UVA<br>Ingreso mínimo del hogar: <b style="color:#fff">${ars(ingresoMin)}</b></div>
+      </div>
+      ${pctFin > FINANCIACION_MAX
+        ? `<div class="aviso">Estás pidiendo el ${fmt(pctFin * 100)}% del valor. Los bancos suelen financiar hasta el ${FINANCIACION_MAX * 100}%: necesitarías al menos ${usd(valor * (1 - FINANCIACION_MAX))} de ahorro.</div>`
+        : ''}
+      <div class="detail-grid">
+        ${detalle('Préstamo', usd(prestamoUSD))}
+        ${detalle('En pesos', ars(pesos))}
+        ${detalle('En UVAs', fmt(uvas, 0))}
+        ${detalle('Total a devolver', `${fmt(totalUVA, 0)} <small>UVAs</small>`)}
+        ${proyeccion(cuota)}
+      </div>`;
+    actualizarCTA(`Hola! Simulé un crédito hipotecario por ${usd(prestamoUSD)} a ${plazo} años. Quiero consultar por lotes en La Magdalena.`);
+  } else {
+    const ingreso = parse($('ingreso').value), ahorro = parse($('ahorro2').value);
+    if (!ingreso) { out.innerHTML = '<div class="aviso">Ingresá el ingreso mensual neto del hogar.</div>'; return; }
+    const cuota = ingreso * rci / 100;
+    const uvas = montoFrances(cuota / UVA, i, n);
+    const pesos = uvas * UVA, prestamoUSD = pesos / DOLAR;
+    // El préstamo no puede superar el % máximo financiado: con esos ahorros, el tope es ahorro / (1 - max) * max
+    const topePorAhorro = ahorro ? ahorro / (1 - FINANCIACION_MAX) * FINANCIACION_MAX : Infinity;
+    const prestamoReal = Math.min(prestamoUSD, topePorAhorro);
+    const propiedad = prestamoReal + ahorro;
+
+    out.innerHTML = `
+      <div class="result-card">
+        <div class="result-label">Te prestarían hasta</div>
+        <div class="result-main">${usd(prestamoUSD)}</div>
+        <div class="result-cond">${ars(pesos)} · ${fmt(uvas, 0)} UVAs<br>Cuota inicial: <b style="color:#fff">${ars(cuota)}</b> (${rci}% del ingreso)</div>
+      </div>
+      ${ahorro ? `<div class="aviso ok">Con tus ahorros podrías acceder a una propiedad de hasta <b>${usd(propiedad)}</b>.${prestamoReal < prestamoUSD ? ` El límite lo ponen los ahorros: los bancos financian hasta el ${FINANCIACION_MAX * 100}% del valor.` : ''}</div>` : ''}
+      <div class="detail-grid">
+        ${detalle('Plazo', `${plazo} años`)}
+        ${detalle('Tasa', `${fmt(tna, 1)}% + UVA`)}
+        ${proyeccion(cuota)}
+      </div>`;
+    actualizarCTA(`Hola! Según el simulador podría acceder a una propiedad de ${usd(ahorro ? propiedad : prestamoUSD)}. Quiero consultar por lotes en La Magdalena.`);
+  }
+}
+
+function actualizarCTA(msg) {
+  if (!WHATSAPP) return;
+  $('cta').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  $('cta').classList.remove('oculto');
+}
+
+async function cargarDatos() {
+  try {
+    const r = await fetch('data/indicadores.json?t=' + Date.now(), { cache: 'no-store' });
+    const d = (await r.json()).indicadores;
+    UVA = d.uva?.valor; DOLAR = d.dolar_oficial?.venta; INFL_IA = d.inflacion?.interanual;
+  } catch {}
+  if (!UVA || !DOLAR) {
+    $('ref').innerHTML = 'No se pudo cargar la UVA o el dólar. Probá recargar la página.';
+    return;
+  }
+  $('ref').innerHTML = `<span>UVA <b>$\u00a0${fmt(UVA, 2)}</b></span><span>Dólar oficial <b>${ars(DOLAR)}</b></span>`;
+  calcular();
+}
+
+cargarDatos();
+</script>
+</body>
+</html>
